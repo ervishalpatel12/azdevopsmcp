@@ -7,6 +7,7 @@ import com.mymcp.azdevopsmcp.model.WiqlResponse;
 import com.mymcp.azdevopsmcp.model.WorkItemBatchResponse;
 import com.mymcp.azdevopsmcp.util.WebClientUtil;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -28,6 +29,7 @@ public class AzureDevOpsService {
     private final WebClient webClient;
     private final AzureDevOpsConfig config;
 
+    @Autowired
     public AzureDevOpsService(AzureDevOpsConfig config) {
         this(config, WebClientUtil.createWebClient(
             String.format("https://dev.azure.com/%s", config.getOrganization()),
